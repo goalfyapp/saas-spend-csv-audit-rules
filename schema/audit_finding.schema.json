@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/goalfyapp/saas-spend-csv-audit-rules/blob/main/schema/audit_finding.schema.json",
+  "title": "SaaSSpendAuditFinding",
+  "description": "Deterministic finding produced by auditing a redacted corporate card or expense CSV statement.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "finding_id",
+    "rule_id",
+    "severity",
+    "vendor",
+    "summary",
+    "csv_lines",
+    "evidence_rows",
+    "amount_comparison",
+    "owner_to_verify",
+    "recommended_check",
+    "requires_human_approval"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable deterministic finding identifier (e.g. F-001)."
+    },
+    "rule_id": {
+      "type": "string",
+      "enum": [
+        "duplicate_charge",
+        "price_hike",
+        "ghost_renewal",
+        "ai_spend_spike"
+      ],
+      "description": "Identifier of the deterministic audit rule that fired."
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["high", "medium", "low"],
+      "description": "Triage priority for finance/ops review."
+    },
+    "vendor": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Normalized vendor name."
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Plain-language deterministic summary of the anomaly."
+    },
+    "csv_lines": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 2
+      },
+      "description": "1-based source CSV file line numbers (header is line 1)."
+    },
+    "evidence_rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["csv_line", "date", "raw_merchant", "amount", "currency"],
+        "properties": {
+          "csv_line": { "type": "integer", "minimum": 2 },
+          "date": { "type": "string" },
+          "raw_merchant": { "type": "string" },
+          "amount": { "type": "string" },
+          "currency": { "type": "string" },
+          "card_last4": { "type": ["string", "null"] },
+          "cardholder": { "type": ["string", "null"] },
+          "owner_status": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "amount_comparison": {
+      "type": "object",
+      "required": [
+        "currency",
+        "baseline_amount",
+        "observed_amount",
+        "delta_amount",
+        "delta_pct"
+      ],
+      "properties": {
+        "currency": { "type": "string" },
+        "baseline_amount": { "type": "string" },
+        "observed_amount": { "type": "string" },
+        "delta_amount": { "type": "string" },
+        "delta_pct": { "type": ["number", "null"] },
+        "baseline_period": { "type": ["string", "null"] },
+        "observed_period": { "type": ["string", "null"] },
+        "baseline_csv_lines": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 2 }
+        },
+        "observed_csv_lines": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 2 }
+        },
+        "duplicate_count": { "type": "integer", "minimum": 2 },
+        "cross_card": { "type": "boolean" },
+        "sub_reason": { "type": "string" }
+      }
+    },
+    "owner_to_verify": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Named cardholder, department lead, or finance escalation role who must confirm before cancelling or disputing."
+    },
+    "recommended_check": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concrete manual verification step for the reviewer."
+    },
+    "requires_human_approval": {
+      "type": "boolean",
+      "const": true,
+      "description": "Always true. This workflow never cancels subscriptions or initiates card disputes automatically."
+    }
+  }
+}
