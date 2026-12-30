@@ -1,0 +1,103 @@
+{
+  "ruleset_version": "1.0.0",
+  "disclaimer": "Sample/verification workflow only; does not constitute accounting, financial, or tax advice.",
+  "thresholds": {
+    "duplicate_window_days": 7,
+    "price_hike_pct_threshold": 10.0,
+    "price_hike_min_delta": 1.0,
+    "ai_spike_pct_threshold": 50.0,
+    "ai_spike_min_delta": 100.0
+  },
+  "offboarded_statuses": [
+    "offboarded",
+    "inactive",
+    "departed",
+    "terminated",
+    "former",
+    "alumni"
+  ],
+  "unassigned_statuses": [
+    "unassigned",
+    "orphaned",
+    "unknown"
+  ],
+  "placeholder_owners": [
+    "",
+    "tbd",
+    "tba",
+    "n/a",
+    "na",
+    "none",
+    "null",
+    "unknown",
+    "unassigned",
+    "shared",
+    "shared card"
+  ],
+  "ai_vendors": [
+    "OpenAI API",
+    "Anthropic API",
+    "Cursor",
+    "Perplexity",
+    "Replicate",
+    "Together AI",
+    "Hugging Face",
+    "Midjourney"
+  ],
+  "ai_vendor_keywords": [
+    "openai",
+    "chatgpt",
+    "anthropic",
+    "claude",
+    "cursor",
+    "perplexity",
+    "replicate",
+    "together ai",
+    "huggingface",
+    "hugging face",
+    "midjourney",
+    "mistral"
+  ],
+  "merchant_aliases": [
+    { "pattern": "openai|chatgpt", "canonical": "OpenAI API" },
+    { "pattern": "anthropic|claude", "canonical": "Anthropic API" },
+    { "pattern": "cursor", "canonical": "Cursor" },
+    { "pattern": "figma", "canonical": "Figma" },
+    { "pattern": "notion", "canonical": "Notion" },
+    { "pattern": "slack", "canonical": "Slack" },
+    { "pattern": "github", "canonical": "GitHub" },
+    { "pattern": "linear", "canonical": "Linear" },
+    { "pattern": "vercel", "canonical": "Vercel" },
+    { "pattern": "loom", "canonical": "Loom" },
+    { "pattern": "datadog", "canonical": "Datadog" },
+    { "pattern": "miro", "canonical": "Miro" },
+    { "pattern": "adobe", "canonical": "Adobe Creative Cloud" },
+    { "pattern": "zoom", "canonical": "Zoom" }
+  ],
+  "rules": [
+    {
+      "rule_id": "duplicate_charge",
+      "name": "Same-Cycle Duplicate Charge",
+      "severity": "high",
+      "description": "Flags identical charge amounts to the same normalized vendor within duplicate_window_days (default 7 days), whether on the same card or across multiple cards."
+    },
+    {
+      "rule_id": "price_hike",
+      "name": "Silent Subscription Price Hike (>10%)",
+      "severity": "medium",
+      "description": "Flags recurring SaaS subscription charges that increase by strictly more than price_hike_pct_threshold (default 10.0%) and at least price_hike_min_delta compared with the prior billing period."
+    },
+    {
+      "rule_id": "ghost_renewal",
+      "name": "Ghost or Orphaned Seat Renewal",
+      "severity": "high",
+      "description": "Flags recurring or annual charges tied to an offboarded/departed cardholder or missing an accountable owner."
+    },
+    {
+      "rule_id": "ai_spend_spike",
+      "name": "AI API Spend Spike",
+      "severity": "high",
+      "description": "Flags monthly spend for an AI/LLM vendor that increases by at least ai_spike_pct_threshold (default 50.0%) and at least ai_spike_min_delta (default $100.00) over that vendor's trailing monthly baseline."
+    }
+  ]
+}
