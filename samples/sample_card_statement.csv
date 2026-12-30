@@ -1,0 +1,30 @@
+date,merchant,amount,currency,card_last4,cardholder,owner_status,department,billing_cycle,memo
+2026-09-02,SLACK *WORKSPACE PRO,320.00,USD,4012,Alex Rivera,active,Operations,monthly,Monthly team workspace
+2026-09-03,FIGMA *ORGANIZATION,450.00,USD,4088,Priya Nair,active,Design,monthly,Design seats
+2026-09-05,GITHUB *TEAM PLAN,210.00,USD,4190,Samira Chen,active,Engineering,monthly,Repo hosting seats
+2026-09-08,OPENAI *API USAGE,310.00,USD,4190,Samira Chen,active,Engineering,usage,September API billing
+2026-09-10,DATADOG *CLOUD MON,620.00,USD,4190,Samira Chen,active,Engineering,monthly,Infra monitoring
+2026-09-12,LINEAR *APP TEAM,160.00,USD,4012,Alex Rivera,active,Product,monthly,Issue tracker
+2026-09-15,VERCEL *PRO TEAM,120.00,USD,4190,Samira Chen,active,Engineering,monthly,Frontend hosting
+2026-10-02,SLACK *WORKSPACE PRO,320.00,USD,4012,Alex Rivera,active,Operations,monthly,Monthly team workspace
+2026-10-03,FIGMA *ORGANIZATION,450.00,USD,4088,Priya Nair,active,Design,monthly,Design seats
+2026-10-04,NOTION *WORKSPACE,240.00,USD,4012,Alex Rivera,active,Operations,monthly,Docs workspace
+2026-10-05,GITHUB *TEAM PLAN,210.00,USD,4190,Samira Chen,active,Engineering,monthly,Repo hosting seats
+2026-10-08,OPENAI *API USAGE,340.00,USD,4190,Samira Chen,active,Engineering,usage,October API billing
+2026-10-09,ANTHROPIC *API CLAUDE,220.00,USD,4190,Devon Brooks,active,Engineering,usage,October Claude API
+2026-10-10,DATADOG *CLOUD MON,620.00,USD,4190,Samira Chen,active,Engineering,monthly,Infra monitoring
+2026-10-12,LINEAR *APP TEAM,160.00,USD,4012,Alex Rivera,active,Product,monthly,Issue tracker
+2026-10-15,VERCEL *PRO TEAM,126.00,USD,4190,Samira Chen,active,Engineering,monthly,Minor +5% bandwidth adjustment
+2026-11-02,SLACK *WORKSPACE PRO,320.00,USD,4012,Alex Rivera,active,Operations,monthly,Monthly team workspace
+2026-11-03,FIGMA *ORGANIZATION,585.00,USD,4088,Priya Nair,active,Design,monthly,Unannounced seat tier bump
+2026-11-04,NOTION *WORKSPACE,240.00,USD,4012,Alex Rivera,active,Operations,monthly,Docs workspace
+2026-11-05,NOTION LABS INC,240.00,USD,4012,Alex Rivera,active,Operations,monthly,Duplicate billing retry
+2026-11-06,LOOM *BUSINESS,180.00,USD,4012,Morgan Ellis,active,Marketing,monthly,Video workspace
+2026-11-07,MIRO *TEAM PLAN,192.00,USD,4205,Jordan Patel,offboarded,Product,monthly,Card still active post-exit
+2026-11-08,LOOM *BUSINESS,180.00,USD,4088,Priya Nair,active,Design,monthly,Second team card billed same amount
+2026-11-09,OPENAI *API USAGE,680.00,USD,4190,Samira Chen,active,Engineering,usage,Mid-month threshold auto-reload
+2026-11-10,DATADOG *CLOUD MON,744.00,USD,4190,Samira Chen,active,Engineering,monthly,Log retention tier increase
+2026-11-12,ADOBE *CREATIVE CLOUD,659.88,USD,4209,Taylor Kim,offboarded,Marketing,annual,Annual renewal after departure
+2026-11-14,ZOOM *PRO ANNUAL,599.00,USD,4099,,unassigned,Operations,annual,Shared card annual renewal
+2026-11-18,ANTHROPIC *API CLAUDE,615.00,USD,4190,Devon Brooks,active,Engineering,usage,Eval batch run surge
+2026-11-21,OPENAI *API USAGE,510.00,USD,4190,Samira Chen,active,Engineering,usage,End-of-month threshold auto-reload
